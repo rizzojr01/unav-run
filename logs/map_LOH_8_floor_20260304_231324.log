@@ -1,0 +1,187 @@
+[✓] YAML written to: /mnt/data/UNav-IO/temp/equirectangular.yaml.
+Starting UNav mapping pipeline...
+[*] Launching SLAM for floor '8_floor' on GPU 0
+[!] Removed existing container: vslam_8_floor
+[SLAM] Running for 8_floor
+[2026-03-05 04:13:25.086] [I] config file loaded: /data/equirectangular.yaml
+--start-timestamp is not set. using system timestamp.
+If --no-sleep is set without --start-timestamp, timestamps may overlap between multiple runs.
+[2026-03-05 04:13:25.086] [I] 
+original version of OpenVSLAM,
+Copyright (C) 2019,
+National Institute of Advanced Industrial Science and Technology (AIST)
+All rights reserved.
+stella_vslam (the changes after forking from OpenVSLAM),
+Copyright (C) 2022, stella-cv, All rights reserved.
+
+This is free software,
+and you are welcome to redistribute it under certain conditions.
+See the LICENSE file.
+
+Camera:
+  name: Insta360
+  setup: monocular
+  model: equirectangular
+  fps: 29.97
+  cols: 3840
+  rows: 1920
+  color_order: BGR
+Preprocessing:
+  min_size: 800
+  mask_rectangles:
+    -
+      - 0.0
+      - 1.0
+      - 0.0
+      - 0.1
+    -
+      - 0.0
+      - 1.0
+      - 0.84
+      - 1.0
+    -
+      - 0.0
+      - 0.2
+      - 0.7
+      - 1.0
+    -
+      - 0.8
+      - 1.0
+      - 0.7
+      - 1.0
+Feature:
+  name: default ORB feature extraction setting
+  scale_factor: 1.2
+  num_levels: 8
+  ini_fast_threshold: 20
+  min_fast_threshold: 7
+Mapping:
+  keyframe_insert_interval: 7
+  baseline_dist_thr_ratio: 0.02
+  redundant_obs_ratio_thr: 0.95
+LoopDetector:
+  enabled: true
+  reject_by_graph_distance: true
+  min_distance_on_graph: 50
+SocketPublisher:
+  image_quality: 80
+PatchMatch:
+  enabled: true
+  cols: 640
+  rows: 320
+  min_patch_std_dev: 0
+  patch_size: 7
+  patchmatch_iterations: 4
+  min_score: 0.1
+  min_consistent_views: 3
+  depthmap_queue_size: 5
+  depthmap_same_depth_threshold: 0.08
+  min_views: 1
+  pointcloud_queue_size: 4
+  pointcloud_same_depth_threshold: 0.08
+  min_stereo_score: 0
+
+[2026-03-05 04:13:25.086] [I] loading ORB vocabulary: /data/orb_vocab.fbow
+[2026-03-05 04:13:25.173] [I] load orb_params "default ORB feature extraction setting"
+[2026-03-05 04:13:25.174] [I] startup SLAM system
+[2026-03-05 04:13:25.174] [I] start mapping module
+[2026-03-05 04:13:25.175] [I] start global optimization module
+[2026-03-05 04:13:25.175] [I] start dense module
+processing video "/data/New_York_City/LOH/8_floor/8_floor.mp4"
+[2026-03-05 04:13:25.762] [I] initialization succeeded with E
+[2026-03-05 04:13:25.789] [I] new map created with 388 points: frame 0 - frame 1
+[2026-03-05 04:18:49.657] [I] detect loop: keyframe 20 - keyframe 133
+[2026-03-05 04:18:49.671] [I] pause mapping module
+[2026-03-05 04:18:49.908] [I] resume mapping module
+[2026-03-05 04:18:49.908] [I] start loop bundle adjustment
+[2026-03-05 04:18:51.305] [I] finish loop bundle adjustment
+[2026-03-05 04:18:51.305] [I] updating the map with pose propagation
+[2026-03-05 04:18:51.308] [I] pause mapping module
+[2026-03-05 04:18:51.351] [I] resume mapping module
+[2026-03-05 04:18:51.351] [I] updated the map
+finished processing videos
+[2026-03-05 04:19:40.775] [I] terminate global optimization module
+[2026-03-05 04:19:40.776] [I] terminate mapping module
+[2026-03-05 04:19:40.778] [I] terminate dense module
+[2026-03-05 04:19:40.779] [I] shutdown SLAM system
+[2026-03-05 04:19:40.781] [I] dump frame trajectory in "TUM" format from frame 0 to frame 3114 (3115 frames)
+[2026-03-05 04:19:40.800] [I] dump keyframe trajectory in "TUM" format from keyframe 0 to keyframe 145 (146 keyframes)
+median tracking time: 0.113221[s]
+mean tracking time: 0.115066[s]
+[2026-03-05 04:19:40.810] [I] save the PLY file of point cloud to /data/New_York_City/LOH/8_floor/stella_vslam_dense/output_cloud.ply
+[2026-03-05 04:21:03.670] [I] Save the map database to /data/New_York_City/LOH/8_floor/stella_vslam_dense/final_map.msg
+[2026-03-05 04:21:03.676] [I] clear BoW database
+[2026-03-05 04:21:04.668] [I] clear map database
+[✓] SLAM done for 8_floor
+[Stage 1] Dense SLAM mapping completed in 461.08 seconds.
+[INFO] Output dir exists. Removing: /mnt/data/UNav-IO/temp/New_York_City/LOH/8_floor/perspectives
+[Warning] 146 poses vs 148 keyframes. Will use first 146 keyframes and skip the rest.
+slicing:   0%|          | 0/148 [00:00<?, ?it/s]slicing:   1%|          | 1/148 [00:01<04:13,  1.72s/it]slicing:   1%|▏         | 2/148 [00:03<04:10,  1.72s/it]slicing:   2%|▏         | 3/148 [00:05<04:02,  1.67s/it]slicing:   3%|▎         | 4/148 [00:06<03:50,  1.60s/it]slicing:   3%|▎         | 5/148 [00:08<03:51,  1.62s/it]slicing:   4%|▍         | 6/148 [00:09<03:44,  1.58s/it]slicing:   5%|▍         | 7/148 [00:11<03:35,  1.53s/it]slicing:   5%|▌         | 8/148 [00:12<03:29,  1.50s/it]slicing:   6%|▌         | 9/148 [00:14<03:32,  1.53s/it]slicing:   7%|▋         | 10/148 [00:15<03:32,  1.54s/it]slicing:   7%|▋         | 11/148 [00:17<03:27,  1.51s/it]slicing:   8%|▊         | 12/148 [00:18<03:23,  1.50s/it]slicing:   9%|▉         | 13/148 [00:20<03:27,  1.54s/it]slicing:   9%|▉         | 14/148 [00:21<03:21,  1.51s/it]slicing:  10%|█         | 15/148 [00:23<03:23,  1.53s/it]slicing:  11%|█         | 16/148 [00:24<03:18,  1.50s/it]slicing:  11%|█▏        | 17/148 [00:26<03:23,  1.55s/it]slicing:  12%|█▏        | 18/148 [00:28<03:25,  1.58s/it]slicing:  13%|█▎        | 19/148 [00:29<03:15,  1.52s/it]slicing:  14%|█▎        | 20/148 [00:30<03:14,  1.52s/it]slicing:  14%|█▍        | 21/148 [00:32<03:14,  1.54s/it]slicing:  15%|█▍        | 22/148 [00:34<03:12,  1.53s/it]slicing:  16%|█▌        | 23/148 [00:35<03:05,  1.49s/it]slicing:  16%|█▌        | 24/148 [00:36<03:05,  1.50s/it]slicing:  17%|█▋        | 25/148 [00:38<02:58,  1.45s/it]slicing:  18%|█▊        | 26/148 [00:39<02:54,  1.43s/it]slicing:  18%|█▊        | 27/148 [00:41<02:54,  1.44s/it]slicing:  19%|█▉        | 28/148 [00:42<02:52,  1.44s/it]slicing:  20%|█▉        | 29/148 [00:43<02:50,  1.44s/it]slicing:  20%|██        | 30/148 [00:45<02:45,  1.40s/it]slicing:  21%|██        | 31/148 [00:46<02:43,  1.40s/it]slicing:  22%|██▏       | 32/148 [00:47<02:33,  1.33s/it]slicing:  22%|██▏       | 33/148 [00:49<02:51,  1.49s/it]slicing:  23%|██▎       | 34/148 [00:51<02:58,  1.56s/it]slicing:  24%|██▎       | 35/148 [00:53<03:04,  1.63s/it]slicing:  24%|██▍       | 36/148 [00:55<03:13,  1.73s/it]slicing:  25%|██▌       | 37/148 [00:57<03:20,  1.81s/it]slicing:  26%|██▌       | 38/148 [00:58<03:16,  1.79s/it]slicing:  26%|██▋       | 39/148 [01:00<03:21,  1.85s/it]slicing:  27%|██▋       | 40/148 [01:03<03:28,  1.93s/it]slicing:  28%|██▊       | 41/148 [01:04<03:18,  1.85s/it]slicing:  28%|██▊       | 42/148 [01:06<03:29,  1.97s/it]slicing:  29%|██▉       | 43/148 [01:08<03:28,  1.98s/it]slicing:  30%|██▉       | 44/148 [01:10<03:21,  1.94s/it]slicing:  30%|███       | 45/148 [01:12<03:14,  1.89s/it]slicing:  31%|███       | 46/148 [01:14<03:07,  1.84s/it]slicing:  32%|███▏      | 47/148 [01:16<03:09,  1.88s/it]slicing:  32%|███▏      | 48/148 [01:17<03:03,  1.83s/it]slicing:  33%|███▎      | 49/148 [01:19<03:00,  1.82s/it]slicing:  34%|███▍      | 50/148 [01:21<03:00,  1.84s/it]slicing:  34%|███▍      | 51/148 [01:23<02:57,  1.83s/it]slicing:  35%|███▌      | 52/148 [01:25<03:04,  1.92s/it]slicing:  36%|███▌      | 53/148 [01:27<03:02,  1.92s/it]slicing:  36%|███▋      | 54/148 [01:29<03:00,  1.92s/it]slicing:  37%|███▋      | 55/148 [01:31<02:54,  1.87s/it]slicing:  38%|███▊      | 56/148 [01:33<02:52,  1.88s/it]slicing:  39%|███▊      | 57/148 [01:34<02:49,  1.86s/it]slicing:  39%|███▉      | 58/148 [01:36<02:48,  1.88s/it]slicing:  40%|███▉      | 59/148 [01:38<02:46,  1.87s/it]slicing:  41%|████      | 60/148 [01:40<02:44,  1.87s/it]slicing:  41%|████      | 61/148 [01:42<02:40,  1.85s/it]slicing:  42%|████▏     | 62/148 [01:44<02:37,  1.83s/it]slicing:  43%|████▎     | 63/148 [01:46<02:36,  1.85s/it]slicing:  43%|████▎     | 64/148 [01:47<02:37,  1.88s/it]slicing:  44%|████▍     | 65/148 [01:49<02:33,  1.85s/it]slicing:  45%|████▍     | 66/148 [01:51<02:32,  1.86s/it]slicing:  45%|████▌     | 67/148 [01:53<02:34,  1.91s/it]slicing:  46%|████▌     | 68/148 [01:55<02:33,  1.92s/it]slicing:  47%|████▋     | 69/148 [01:57<02:29,  1.90s/it]slicing:  47%|████▋     | 70/148 [01:59<02:29,  1.91s/it]slicing:  48%|████▊     | 71/148 [02:01<02:30,  1.96s/it]slicing:  49%|████▊     | 72/148 [02:03<02:25,  1.92s/it]slicing:  49%|████▉     | 73/148 [02:05<02:20,  1.88s/it]slicing:  50%|█████     | 74/148 [02:06<02:13,  1.81s/it]slicing:  51%|█████     | 75/148 [02:08<02:12,  1.81s/it]slicing:  51%|█████▏    | 76/148 [02:10<02:12,  1.83s/it]slicing:  52%|█████▏    | 77/148 [02:12<02:14,  1.89s/it]slicing:  53%|█████▎    | 78/148 [02:14<02:08,  1.83s/it]slicing:  53%|█████▎    | 79/148 [02:15<02:05,  1.82s/it]slicing:  54%|█████▍    | 80/148 [02:17<01:58,  1.75s/it]slicing:  55%|█████▍    | 81/148 [02:19<01:57,  1.75s/it]slicing:  55%|█████▌    | 82/148 [02:21<01:55,  1.75s/it]slicing:  56%|█████▌    | 83/148 [02:22<01:53,  1.75s/it]slicing:  57%|█████▋    | 84/148 [02:24<01:47,  1.69s/it]slicing:  57%|█████▋    | 85/148 [02:26<01:51,  1.77s/it]slicing:  58%|█████▊    | 86/148 [02:28<01:49,  1.77s/it]slicing:  59%|█████▉    | 87/148 [02:29<01:48,  1.77s/it]slicing:  59%|█████▉    | 88/148 [02:31<01:44,  1.74s/it]slicing:  60%|██████    | 89/148 [02:33<01:48,  1.84s/it]slicing:  61%|██████    | 90/148 [02:35<01:45,  1.83s/it]slicing:  61%|██████▏   | 91/148 [02:37<01:42,  1.80s/it]slicing:  62%|██████▏   | 92/148 [02:38<01:41,  1.81s/it]slicing:  63%|██████▎   | 93/148 [02:40<01:39,  1.80s/it]slicing:  64%|██████▎   | 94/148 [02:42<01:37,  1.81s/it]slicing:  64%|██████▍   | 95/148 [02:44<01:36,  1.82s/it]slicing:  65%|██████▍   | 96/148 [02:45<01:31,  1.76s/it]slicing:  66%|██████▌   | 97/148 [02:47<01:28,  1.73s/it]slicing:  66%|██████▌   | 98/148 [02:49<01:29,  1.80s/it]slicing:  67%|██████▋   | 99/148 [02:51<01:27,  1.78s/it]slicing:  68%|██████▊   | 100/148 [02:53<01:24,  1.76s/it]slicing:  68%|██████▊   | 101/148 [02:54<01:22,  1.76s/it]slicing:  69%|██████▉   | 102/148 [02:56<01:21,  1.78s/it]slicing:  70%|██████▉   | 103/148 [02:58<01:23,  1.85s/it]slicing:  70%|███████   | 104/148 [03:00<01:19,  1.81s/it]slicing:  71%|███████   | 105/148 [03:02<01:16,  1.78s/it]slicing:  72%|███████▏  | 106/148 [03:03<01:13,  1.75s/it]slicing:  72%|███████▏  | 107/148 [03:05<01:10,  1.73s/it]slicing:  73%|███████▎  | 108/148 [03:07<01:11,  1.78s/it]slicing:  74%|███████▎  | 109/148 [03:09<01:10,  1.81s/it]slicing:  74%|███████▍  | 110/148 [03:11<01:10,  1.86s/it]slicing:  75%|███████▌  | 111/148 [03:13<01:08,  1.86s/it]slicing:  76%|███████▌  | 112/148 [03:14<01:05,  1.81s/it]slicing:  76%|███████▋  | 113/148 [03:16<01:02,  1.79s/it]slicing:  77%|███████▋  | 114/148 [03:18<01:00,  1.77s/it]slicing:  78%|███████▊  | 115/148 [03:20<00:59,  1.79s/it]slicing:  78%|███████▊  | 116/148 [03:21<00:56,  1.77s/it]slicing:  79%|███████▉  | 117/148 [03:23<00:53,  1.73s/it]slicing:  80%|███████▉  | 118/148 [03:25<00:53,  1.78s/it]slicing:  80%|████████  | 119/148 [03:27<00:51,  1.79s/it]slicing:  81%|████████  | 120/148 [03:29<00:51,  1.83s/it]slicing:  82%|████████▏ | 121/148 [03:30<00:48,  1.80s/it]slicing:  82%|████████▏ | 122/148 [03:32<00:47,  1.84s/it]slicing:  83%|████████▎ | 123/148 [03:34<00:45,  1.84s/it]slicing:  84%|████████▍ | 124/148 [03:36<00:44,  1.86s/it]slicing:  84%|████████▍ | 125/148 [03:38<00:43,  1.89s/it]slicing:  85%|████████▌ | 126/148 [03:40<00:40,  1.86s/it]slicing:  86%|████████▌ | 127/148 [03:41<00:38,  1.81s/it]slicing:  86%|████████▋ | 128/148 [03:43<00:36,  1.82s/it]slicing:  87%|████████▋ | 129/148 [03:45<00:34,  1.80s/it]slicing:  88%|████████▊ | 130/148 [03:47<00:32,  1.81s/it]slicing:  89%|████████▊ | 131/148 [03:49<00:31,  1.86s/it]slicing:  89%|████████▉ | 132/148 [03:51<00:29,  1.82s/it]slicing:  90%|████████▉ | 133/148 [03:53<00:28,  1.88s/it]slicing:  91%|█████████ | 134/148 [03:54<00:26,  1.89s/it]slicing:  91%|█████████ | 135/148 [03:56<00:24,  1.91s/it]slicing:  92%|█████████▏| 136/148 [03:58<00:23,  1.92s/it]slicing:  93%|█████████▎| 137/148 [04:00<00:19,  1.77s/it]slicing:  93%|█████████▎| 138/148 [04:01<00:16,  1.67s/it]slicing:  94%|█████████▍| 139/148 [04:03<00:14,  1.62s/it]slicing:  95%|█████████▍| 140/148 [04:04<00:12,  1.53s/it]slicing:  95%|█████████▌| 141/148 [04:05<00:10,  1.45s/it]slicing:  96%|█████████▌| 142/148 [04:07<00:08,  1.43s/it]slicing:  97%|█████████▋| 143/148 [04:08<00:07,  1.40s/it]slicing:  97%|█████████▋| 144/148 [04:09<00:05,  1.37s/it]slicing:  98%|█████████▊| 145/148 [04:11<00:04,  1.37s/it]slicing:  99%|█████████▊| 146/148 [04:12<00:02,  1.32s/it][Skip] No pose for: image146.png
+slicing:  99%|█████████▉| 147/148 [04:12<00:00,  1.04it/s][Skip] No pose for: image147.png
+slicing: 100%|██████████| 148/148 [04:12<00:00,  1.41it/s]slicing: 100%|██████████| 148/148 [04:12<00:00,  1.71s/it]
+[Stage 2] Perspective slicing completed in 252.85 seconds.
+
+A module that was compiled using NumPy 1.x cannot be run in
+NumPy 2.2.6 as it may crash. To support both 1.x and 2.x
+versions of NumPy, modules must be compiled with NumPy 2.0.
+Some module may need to rebuild instead e.g. with 'pybind11>=2.12'.
+
+If you are a user of the module, the easiest solution will be to
+downgrade to 'numpy<2' or try to upgrade the affected module.
+We expect that some modules will need time to support NumPy 2.
+
+Traceback (most recent call last):  File "/home/unav/miniconda3/envs/unav/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/home/unav/miniconda3/envs/unav/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/home/unav/miniconda3/envs/unav/lib/python3.10/site-packages/unav/run_mapper.py", line 105, in <module>
+    main()
+  File "/home/unav/miniconda3/envs/unav/lib/python3.10/site-packages/unav/run_mapper.py", line 85, in main
+    from unav.mapper.feature_extractor import extract_features_from_dir
+  File "/home/unav/miniconda3/envs/unav/lib/python3.10/site-packages/unav/mapper/feature_extractor.py", line 7, in <module>
+    from unav.core.feature.Global_Extractors import GlobalExtractors
+  File "/home/unav/miniconda3/envs/unav/lib/python3.10/site-packages/unav/core/feature/Global_Extractors.py", line 5, in <module>
+    from unav.core.third_party.MixVPR.feature_extract import MixVPRFeatureExtractor
+  File "/home/unav/miniconda3/envs/unav/lib/python3.10/site-packages/unav/core/third_party/MixVPR/feature_extract.py", line 6, in <module>
+    from .main import VPRModel
+  File "/home/unav/miniconda3/envs/unav/lib/python3.10/site-packages/unav/core/third_party/MixVPR/main.py", line 5, in <module>
+    from . import utils
+  File "/home/unav/miniconda3/envs/unav/lib/python3.10/site-packages/unav/core/third_party/MixVPR/utils/__init__.py", line 2, in <module>
+    from .validation import get_validation_recalls
+  File "/home/unav/miniconda3/envs/unav/lib/python3.10/site-packages/unav/core/third_party/MixVPR/utils/validation.py", line 2, in <module>
+    import faiss
+  File "/home/unav/miniconda3/envs/unav/lib/python3.10/site-packages/faiss/__init__.py", line 18, in <module>
+    from .loader import *
+  File "/home/unav/miniconda3/envs/unav/lib/python3.10/site-packages/faiss/loader.py", line 65, in <module>
+    from .swigfaiss import *
+  File "/home/unav/miniconda3/envs/unav/lib/python3.10/site-packages/faiss/swigfaiss.py", line 13, in <module>
+    from . import _swigfaiss
+AttributeError: _ARRAY_API not found
+Traceback (most recent call last):
+  File "/home/unav/miniconda3/envs/unav/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/home/unav/miniconda3/envs/unav/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/home/unav/miniconda3/envs/unav/lib/python3.10/site-packages/unav/run_mapper.py", line 105, in <module>
+    main()
+  File "/home/unav/miniconda3/envs/unav/lib/python3.10/site-packages/unav/run_mapper.py", line 85, in main
+    from unav.mapper.feature_extractor import extract_features_from_dir
+  File "/home/unav/miniconda3/envs/unav/lib/python3.10/site-packages/unav/mapper/feature_extractor.py", line 7, in <module>
+    from unav.core.feature.Global_Extractors import GlobalExtractors
+  File "/home/unav/miniconda3/envs/unav/lib/python3.10/site-packages/unav/core/feature/Global_Extractors.py", line 5, in <module>
+    from unav.core.third_party.MixVPR.feature_extract import MixVPRFeatureExtractor
+  File "/home/unav/miniconda3/envs/unav/lib/python3.10/site-packages/unav/core/third_party/MixVPR/feature_extract.py", line 6, in <module>
+    from .main import VPRModel
+  File "/home/unav/miniconda3/envs/unav/lib/python3.10/site-packages/unav/core/third_party/MixVPR/main.py", line 5, in <module>
+    from . import utils
+  File "/home/unav/miniconda3/envs/unav/lib/python3.10/site-packages/unav/core/third_party/MixVPR/utils/__init__.py", line 2, in <module>
+    from .validation import get_validation_recalls
+  File "/home/unav/miniconda3/envs/unav/lib/python3.10/site-packages/unav/core/third_party/MixVPR/utils/validation.py", line 2, in <module>
+    import faiss
+  File "/home/unav/miniconda3/envs/unav/lib/python3.10/site-packages/faiss/__init__.py", line 18, in <module>
+    from .loader import *
+  File "/home/unav/miniconda3/envs/unav/lib/python3.10/site-packages/faiss/loader.py", line 65, in <module>
+    from .swigfaiss import *
+  File "/home/unav/miniconda3/envs/unav/lib/python3.10/site-packages/faiss/swigfaiss.py", line 13, in <module>
+    from . import _swigfaiss
+ImportError: numpy.core.multiarray failed to import
